@@ -18,15 +18,35 @@ Flask
 ```
 
 ### hello_world.py
-> The python file contains all the code needed to produce a simple single-page python web application. The source code is going to be shamelessly robbed from the [flask tutorial page](http://flask.pocoo.org/docs/0.11/quickstart/#a-minimal-application). 
+> The python file contains all the code needed to produce a simple single-page python web application. The source code is going to be shamelessly robbed from the [flask tutorial page](http://flask.pocoo.org). 
 
 ```python
 from flask import Flask
 app = Flask(__name__)
 
-@app.route('/')
-def hello_world():
-    return 'Hello, World!'
+@app.route("/")
+def hello():
+    return "Hello World!"
+
+if __name__ == "__main__":
+    app.run()
+```
+
+> This is *not* enough to host this application on heroku because it won't allow the host|port to resolve. To fix the problem we need to update the code to include host|port. You can see a working heroku example [here](http://virantha.com/2013/11/14/starting-a-simple-flask-app-with-heroku/). Heroku exposes a `PORT` variable that can be used to bind to the right port. It changes everytime time you deploy because heroku gives out dynamic ports.
+
+```python
+import os
+from flask import Flask
+
+app = Flask(__name__)
+
+@app.route("/")
+def hello():
+    return "Hello world!"
+
+if __name__ == "__main__":
+    port = int(os.environ.get("PORT", 5000))
+    app.run(host='0.0.0.0', port=port)
 ```
 
 ### Procfile
