@@ -10,9 +10,10 @@
 
 > Nothing gets installed or deployed on local machines to keep students and parents free from the hassle, and because the web provides! The basic plan is to create a python flask application which requires 3 files [requirments.txt, Procfile, hello_world.py]. The app will be saved in github as a new repository. Then heroku is capable of connecting to a github account, cloning the repository, and deploying the app based on the Procfile.
 
-### `requirements.txt`
+### requirements.txt
 > The purpose of this file is to tell python which libraries to install for the application. Libraries are source code bundled up by external parties and made available in a public repository. We only need the `Flask` library for this tutorial.
 
+`requirements.txt`
 ```python
 Flask
 ```
