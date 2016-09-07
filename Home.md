@@ -16,3 +16,7 @@
 ### Error Troubleshooting
 * 500 internal server error see -> [Exit code 143](http://stackoverflow.com/questions/15767685/understanding-heroku-server-status-143)
     * You probably need to scale down / scale up the dynos
+        * Update the Procfile web=0 in git and commit
+        * Deploy in heroku to scale down
+        * Update the Procfile web=1 in git and commit
+        * Deploy in heroku to scale up
