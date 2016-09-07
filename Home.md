@@ -29,6 +29,14 @@ def hello_world():
     return 'Hello, World!'
 ```
 
+### Procfile
+> The procfile is a special heroku file that explains to the service what kind of application you are deploying and how many backend dynos to use.
+
+```bash
+heroku ps:scale web=1
+web: python hello_app.py
+```
+
 ## Unverified steps
 ### Perquisites for Teachers
 * at least one local heroku cli
