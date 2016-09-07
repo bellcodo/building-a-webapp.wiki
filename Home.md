@@ -13,9 +13,20 @@
 ### requirements.txt
 > The purpose of this file is to tell python which libraries to install for the application. Libraries are source code bundled up by external parties and made available in a public repository. We only need the `Flask` library for this tutorial.
 
-`requirements.txt`
 ```python
 Flask
+```
+
+### hello_world.py
+> The python file contains all the code needed to produce a simple single-page python web application. The source code is going to be shamelessly robbed from the [flask tutorial page](http://flask.pocoo.org/docs/0.11/quickstart/#a-minimal-application). 
+
+```python
+from flask import Flask
+app = Flask(__name__)
+
+@app.route('/')
+def hello_world():
+    return 'Hello, World!'
 ```
 
 ## Unverified steps
